@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place Called Us ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #180d19, #391626, #24101e);
+  color: #fff0ed;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: .7;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 500px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 35px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #e9a6b8;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 54px);
+  font-weight: normal;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+h1 span {
+  color: #f2a9ba;
+  font-style: italic;
+}
+
+.subtitle {
+  color: #d7b8c1;
+  line-height: 1.8;
+  font-size: 15px;
+  margin: 0 auto 30px;
+  max-width: 340px;
+}
+
+button {
+  border: 1px solid #d99bad;
+  background: linear-gradient(120deg, #a64f6c, #6e2949);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 40px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+  margin: 8px auto;
+  min-width: 190px;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+button.secondary {
+  background: transparent;
+  border-color: #986b7a;
+}
+
+.screen {
+  display: none;
+  animation: appear .8s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart-icon {
+  font-size: 65px;
+  margin: 10px 0 25px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+.envelope {
+  font-size: 95px;
+  margin: 25px 0;
+  animation: pulse 2s infinite;
+}
+
+.letter {
+  border: 1px solid #865467;
+  background: rgba(255,255,255,.055);
+  padding: 27px 21px;
+  border-radius: 18px;
+  margin: 25px 0;
+  line-height: 2;
+  color: #f4dce2;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.small {
+  font-size: 12px;
+  color: #cda6b3;
+  margin-top: 28px;
+  letter-spacing: 2px;
+}
+
+.message-card {
+  padding: 23px;
+  margin: 22px 0;
+  border-radius: 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid #815064;
+  line-height: 1.9;
+  color: #f5dce4;
+  min-height: 105px;
+}
+
+footer {
+  margin-top: 35px;
+  color: #a77b8b;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main>
+
+  <!-- SCREEN 1 -->
+  <section class="screen active" id="s1">
+    <div class="eyebrow">A little surprise for you</div>
+    <div class="heart-icon">♡</div>
+
+    <h1>A Little Place<br>
+    <span>Called Us.</span></h1>
+
+    <p class="subtitle">
+      I made something small, but it carries
+      feelings that are bigger than words.
+      This is just for you.
+    </p>
+
+    <button onclick="go(2)">Open My Heart ♡</button>
+
+    <div class="small">MADE WITH LOVE · JUST FOR YOU</div>
+  </section>
+
+
+  <!-- SCREEN 2 -->
+  <section class="screen" id="s2">
+    <div class="eyebrow">Before anything else</div>
+
+    <div class="envelope">💌</div>
+
+    <h1>One little<br><span>letter...</span></h1>
+
+    <p class="subtitle">
+      There are a few things I want you
+      to know. Take your time reading them.
+    </p>
+
+    <button onclick="go(3)">Open The Letter</button>
+    <button class="secondary" onclick="go(1)">Go Back</button>
+  </section>
+
+
+  <!-- SCREEN 3 -->
+  <section class="screen" id="s3">
+    <div class="eyebrow">From my heart to yours</div>
+
+    <h1>I'm <span>Sorry.</span></h1>
+
+    <div class="letter">
+My love,
+
+I know that sometimes my words or actions
+may have hurt you.
+
+I'm genuinely sorry for the moments
+when I made you feel upset.
+
+I never want to take your feelings
+for granted.
+
+I know that saying sorry is only
+the beginning. I want to understand,
+learn and do better.
+
+You deserve kindness, patience
+and respect.
+
+Thank you for being a beautiful
+part of my life.
+
+With all my love,
+Yours ❤️
+    </div>
+
+    <button onclick="go(4)">There's More I Want To Say ♡</button>
+  </section>
+
+
+  <!-- SCREEN 4 -->
+  <section class="screen" id="s4">
+    <div class="eyebrow">A few little reminders</div>
+
+    <h1>You are <span>special.</span></h1>
+
+    <p class="subtitle">
+      Some feelings are too beautiful
+      to fit into one letter.
+    </p>
+
+    <div class="message-card" id="loveMessage">
+      Every little moment with you
+      means something to me. ❤️
+    </div>
+
+    <button onclick="nextMessage()">Another Little Message ♡</button>
+    <button class="secondary" onclick="go(5)">One Last Surprise</button>
+  </section>
+
+
+  <!-- SCREEN 5 -->
+  <section class="screen" id="s5">
+    <div class="eyebrow">One last thing</div>
+
+    <div class="heart-icon">❤️</div>
+
+    <h1>My favourite<br><span>person.</span></h1>
+
+    <p class="subtitle">
+      I cannot promise that every day
+      will be perfect.
+
+      But I can promise to keep learning,
+      listening and caring.
+
+      Thank you for reading my little
+      corner of love.
+    </p>
+
+    <div class="message-card">
+      No pressure to reply right away.
+      Take all the time you need.
+
+      I just wanted you to know
+      how much you mean to me. ❤️
+    </div>
+
+    <button onclick="go(6)">A Little Hug From My Heart ♡</button>
+  </section>
+
+
+  <!-- SCREEN 6 -->
+  <section class="screen" id="s6">
+    <div class="eyebrow">Always with love</div>
+
+    <div class="heart-icon">💗</div>
+
+    <h1>Endless<br><span>Love.</span></h1>
+
+    <p class="subtitle">
+      If I could put all my feelings
+      into one little screen,
+      this would still not be enough.
+
+      You are someone I deeply cherish.
+    </p>
+
+    <div class="message-card">
+      Made especially for you.
+
+      With love, always. ❤️
+    </div>
+
+    <button onclick="restart()">Read It Again ↻</button>
+
+    <footer>A LITTLE PLACE CALLED US · ♡</footer>
+  </section>
+
+</main>
+
+<script>
+const messages = [
+  "Every little moment with you means something to me. ❤️",
+  "Your happiness matters to me, and so do your feelings. 🌷",
+  "Even ordinary days feel special when I share them with you. ✨",
+  "I am grateful for the memories we have made together. 💗",
+  "You deserve to feel heard, valued and loved. ❤️",
+  "I hope I can keep making beautiful memories with you. 🌙"
+];
+
+let messageIndex = 0;
+
+function go(number) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("s" + number).classList.add("active");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function nextMessage() {
+  messageIndex = (messageIndex + 1) % messages.length;
+
+  const card = document.getElementById("loveMessage");
+  card.style.opacity = 0;
+
+  setTimeout(() => {
+    card.textContent = messages[messageIndex];
+    card.style.opacity = 1;
+  }, 250);
+}
+
+function restart() {
+  messageIndex = 0;
+  go(1);
+}
+
+// Floating hearts
+const heartContainer = document.getElementById("hearts");
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = ["♡", "♥", "💕", "✧"][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random()*22) + "px";
+  heart.style.animationDuration = (7 + Math.random()*7) + "s";
+
+  heartContainer.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 15000);
+}
+
+setInterval(createHeart, 650);
+</script>
+
+</body>
+</html>
